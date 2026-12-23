@@ -10,6 +10,7 @@
  * Runs behind Nginx reverse proxy on EC2 (port 3000).
  */
 const path = require("path");
+const crypto = require("crypto");
 const express = require("express");
 const session = require("express-session");
 const bcrypt = require("bcryptjs");
@@ -29,11 +30,15 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use("/static", express.static(path.join(__dirname, "public")));
+if (!process.env.SESSION_SECRET) {
+  console.warn("SESSION_SECRET is not set: using a random one, so a restart signs everyone out.");
+}
 app.use(session({
-  secret: process.env.SESSION_SECRET || "texstyle-dev-secret-change-in-prod",
+  // Never a fixed fallback: this repository is public, so the signature would protect nothing.
+  secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"),
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 1000 * 60 * 60 * 8 } // 8 soat
+  cookie: { maxAge: 1000 * 60 * 60 * 8, httpOnly: true, sameSite: "lax" } // 8 soat
 }));
 
 // Har bir view uchun umumiy o'zgaruvchilar

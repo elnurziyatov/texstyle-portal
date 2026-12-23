@@ -47,7 +47,7 @@ const PRODUCTS = [
     id: db.meta.seq.customer,
     businessName: "Demo Retail Ltd",
     email: "demo@retailer.co.uk",
-    passwordHash: bcrypt.hashSync("texstyle2026", 10),
+    passwordHash: bcrypt.hashSync(process.env.DEMO_PASSWORD || "texstyle2026", 10),
     role: "retailer",
     createdAt: new Date().toISOString()
   });
@@ -58,7 +58,7 @@ const PRODUCTS = [
     id: db.meta.seq.customer,
     businessName: "TexStyle Warehouse (Admin)",
     email: "admin@texstyle.co.uk",
-    passwordHash: bcrypt.hashSync("warehouse2026", 10),
+    passwordHash: bcrypt.hashSync(process.env.ADMIN_PASSWORD || "warehouse2026", 10),
     role: "admin",
     createdAt: new Date().toISOString()
   });
