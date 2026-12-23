@@ -8,6 +8,11 @@ const bcrypt = require("bcryptjs");
 const db = require("../db/store");
 const router = express.Router();
 
+// Only paths of this site: "//evil.com" and "/\\evil.com" would leave it.
+function localPath(next) {
+  return typeof next === "string" && /^\/(?![\/\\])/.test(next) ? next : "/dashboard";
+}
+
 // ---- Auth guard'lar ----
 function requireLogin(req, res, next) {
   if (!req.session.user) return res.redirect("/login?next=" + encodeURIComponent(req.originalUrl));
@@ -57,7 +62,7 @@ router.post("/login", (req, res) => {
       error: "Email yoki parol noto'g'ri.", next: req.body.next || "/dashboard" });
   }
   req.session.user = { id: c.id, businessName: c.businessName, email: c.email, role: c.role };
-  const dest = c.role === "admin" ? "/admin" : (req.body.next || "/dashboard");
+  const dest = c.role === "admin" ? "/admin" : localPath(req.body.next);
   res.redirect(dest);
 });
 

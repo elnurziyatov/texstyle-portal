@@ -6,10 +6,9 @@
  * qanday native kompilyatsiya talab qilmaydi va har qanday Node
  * versiyasida ishlaydi.
  *
- * ISHLAB CHIQARISH (Production): arxitektura diagrammasiga ko'ra
- * bu qatlam Amazon RDS (PostgreSQL, Multi-AZ) ga ulanadi.
- * Barcha so'rovlar shu yagona modul orqali o'tgani uchun, faqat
- * shu faylni almashtirish kifoya — qolgan kod o'zgarmaydi.
+ * Hozircha yagona saqlash joyi shu JSON fayl. Barcha so'rovlar shu
+ * moduldan o'tadi, shuning uchun PostgreSQL'ga o'tishda faqat shu fayl
+ * o'zgaradi (hali qilinmagan).
  * ------------------------------------------------------------
  */
 const fs = require("fs");

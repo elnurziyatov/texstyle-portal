@@ -3,6 +3,10 @@ name: CI/CD - TexStyle Portal
 on:
   push:
     branches: [ master ]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   ci:
@@ -16,9 +20,11 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: CI - Syntax check (server)
         run: node --check server.js
+      - name: CI - Tests
+        run: npm test
       - name: CI - Seed database (smoke test)
         run: npm run seed
       - name: CI - Health smoke test
@@ -31,6 +37,7 @@ jobs:
   cd:
     name: CD - Deploy to EC2
     needs: ci
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to EC2 via SSH
