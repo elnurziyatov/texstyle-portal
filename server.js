@@ -34,7 +34,7 @@ if (!process.env.SESSION_SECRET) {
   console.warn("SESSION_SECRET is not set: using a random one, so a restart signs everyone out.");
 }
 app.use(session({
-  // Never a fixed fallback: this repository is public, so anyone could sign their own session.
+  // Never a fixed fallback: this repository is public, so the signature would protect nothing.
   secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"),
   resave: false,
   saveUninitialized: false,
